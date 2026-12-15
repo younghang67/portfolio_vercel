@@ -46,7 +46,6 @@ export default function Experience({ className }: ExperienceProps) {
       <ol className="relative space-y-8 border-gray-300 sm:border-l-2 sm:pl-6 md:pl-8 dark:border-gray-800">
         {jobs.map((job) => (
           <li key={job.company} className="relative">
-            {/* Timeline dot */}
             <span
               aria-hidden
               className="absolute top-8 -left-[calc(1.5rem+5px)] hidden h-2.5 w-2.5 sm:flex md:-left-[calc(2rem+5px)]"

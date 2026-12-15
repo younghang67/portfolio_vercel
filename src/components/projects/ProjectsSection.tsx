@@ -1,15 +1,16 @@
+"use client";
+import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
 type ProjectLink = { label: string; href: string };
-type ProjectPreview = { src: string; href: string; alt: string };
+type ProjectPreview = { src: string; alt: string };
 
 type Project = {
   name: string;
   tagline: string;
   role: string;
-  links: ProjectLink[];
   previews: ProjectPreview[];
   description: string;
   highlights: string[];
@@ -21,13 +22,9 @@ const projects: Project[] = [
     name: "JapaneseResume.com",
     tagline: "Resume Builder for Japan",
     role: "Frontend & Backend",
-    links: [
-      { label: "japaneseresume.com", href: "https://www.japaneseresume.com/" },
-    ],
     previews: [
       {
         src: "/websites/japaneseResume.webp",
-        href: "https://www.japaneseresume.com/",
         alt: "Japanese Resume website",
       },
     ],
@@ -44,11 +41,9 @@ const projects: Project[] = [
     name: "ReviewShare",
     tagline: "Review Aggregation and Proof Pages",
     role: "Frontend",
-    links: [{ label: "reviewsha.re", href: "https://reviewsha.re/" }],
     previews: [
       {
         src: "/websites/reviewShare.webp",
-        href: "https://reviewsha.re/",
         alt: "ReviewShare website",
       },
     ],
@@ -65,11 +60,9 @@ const projects: Project[] = [
     name: "Benkyō Mashou",
     tagline: "Japanese Learning Platform",
     role: "Frontend & Backend",
-    links: [{ label: "benkyoumashou.com", href: "https://benkyoumashou.com/" }],
     previews: [
       {
         src: "/websites/benkyomashou.webp",
-        href: "https://benkyoumashou.com/",
         alt: "Benkyō Mashou website",
       },
     ],
@@ -86,22 +79,13 @@ const projects: Project[] = [
     name: "Akaru Cleaning & Plus Pace Cleaning",
     tagline: "Business Websites",
     role: "Full Stack",
-    links: [
-      { label: "akarucleaning.com", href: "https://akarucleaning.com/en/" },
-      {
-        label: "pluspacecleaning.com",
-        href: "https://pluspacecleaning.com/en",
-      },
-    ],
     previews: [
       {
         src: "/websites/akaruCleaning.webp",
-        href: "https://akarucleaning.com/en/",
         alt: "Akaru Cleaning website",
       },
       {
         src: "/websites/pluspace.webp",
-        href: "https://pluspacecleaning.com/en",
         alt: "Plus Pace Cleaning website",
       },
     ],
@@ -120,6 +104,7 @@ type Prop = {
   className?: string;
 };
 export default function ProjectsSection({ className }: Prop) {
+  const { copied, copy } = useCopyToClipboard();
   return (
     <section
       id="projects"
@@ -144,11 +129,8 @@ export default function ProjectsSection({ className }: Prop) {
                 className={`grid ${project.previews.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}
               >
                 {project.previews.map((preview) => (
-                  <a
+                  <div
                     key={preview.src}
-                    href={preview.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     aria-label={`Visit ${preview.alt} (opens in a new tab)`}
                     className="group/image relative aspect-16/9 overflow-hidden bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-blue-500 dark:bg-gray-800"
                   >
@@ -159,13 +141,7 @@ export default function ProjectsSection({ className }: Prop) {
                       sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover object-top transition-transform duration-500 group-hover/image:scale-105"
                     />
-                    <span className="absolute inset-0 flex items-end justify-end bg-gradient-to-t from-black/60 via-transparent to-transparent p-4 text-sm font-semibold text-white opacity-0 transition-opacity group-hover/image:opacity-100 group-focus-visible/image:opacity-100">
-                      Visit website{" "}
-                      <span aria-hidden className="ml-1">
-                        <ArrowRight size={16} />
-                      </span>
-                    </span>
-                  </a>
+                  </div>
                 ))}
               </div>
 
@@ -185,20 +161,6 @@ export default function ProjectsSection({ className }: Prop) {
                 <p className="mt-1 text-sm font-semibold tracking-wide uppercase opacity-60">
                   {project.tagline}
                 </p>
-
-                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-                  {project.links.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sm font-semibold underline decoration-gray-400 underline-offset-4 transition-colors hover:decoration-current"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
 
                 <p className="mt-5 leading-relaxed opacity-80">
                   {project.description}
